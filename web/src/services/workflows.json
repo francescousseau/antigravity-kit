@@ -4,6 +4,13 @@
         "description": "Socratic discovery"
     },
     {
+<<<<<<< HEAD
+=======
+        "command": "/coordinate",
+        "description": "Advanced multi-agent coordination"
+    },
+    {
+>>>>>>> upstream/main
         "command": "/create",
         "description": "Create new features"
     },
@@ -32,6 +39,13 @@
         "description": "Preview changes"
     },
     {
+<<<<<<< HEAD
+=======
+        "command": "/remember",
+        "description": "Save to persistent memory"
+    },
+    {
+>>>>>>> upstream/main
         "command": "/status",
         "description": "Check project status"
     },
@@ -40,7 +54,12 @@
         "description": "Run tests"
     },
     {
+<<<<<<< HEAD
         "command": "/ui-ux-pro-max",
         "description": "Design with 50 styles"
+=======
+        "command": "/verify",
+        "description": "Prove code works by running it"
+>>>>>>> upstream/main
     }
 ]

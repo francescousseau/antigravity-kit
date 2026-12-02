@@ -1,7 +1,22 @@
 [
     {
+<<<<<<< HEAD
         "name": "react-best-practices",
         "description": "Next.js App Router, React hooks, Server Components, performance",
+=======
+        "name": "design-spec",
+        "description": "DESIGN.md token format — required design source-of-truth before UI",
+        "category": "Frontend & UI"
+    },
+    {
+        "name": "nextjs-react-expert",
+        "description": "Next.js & React performance optimization (Vercel - 58 rules)",
+        "category": "Frontend & UI"
+    },
+    {
+        "name": "frontend-architecture",
+        "description": "Frontend code organization — layers, state tiers, services (React/Vue)",
+>>>>>>> upstream/main
         "category": "Frontend & UI"
     },
     {
@@ -16,7 +31,11 @@
     },
     {
         "name": "web-design-guidelines",
+<<<<<<< HEAD
         "description": "Professional web design standards, 50 styles, 21 palettes",
+=======
+        "description": "Web UI audit - 100+ rules for accessibility, UX, performance",
+>>>>>>> upstream/main
         "category": "Frontend & UI"
     },
     {
@@ -35,6 +54,14 @@
         "category": "Backend & API"
     },
     {
+<<<<<<< HEAD
+=======
+        "name": "rust-pro",
+        "description": "Modern Rust (2024 edition): async, systems, type system",
+        "category": "Backend & API"
+    },
+    {
+>>>>>>> upstream/main
         "name": "database-design",
         "description": "Schema design, optimization",
         "category": "Database"
@@ -76,7 +103,11 @@
     },
     {
         "name": "vulnerability-scanner",
+<<<<<<< HEAD
         "description": "Security auditing, OWASP",
+=======
+        "description": "Security auditing, OWASP Top 10:2025",
+>>>>>>> upstream/main
         "category": "Security"
     },
     {
@@ -135,6 +166,49 @@
         "category": "Shell/CLI"
     },
     {
+<<<<<<< HEAD
+=======
+        "name": "coordinator-mode",
+        "description": "Multi-agent orchestration with parallel workers & synthesis",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "memory-system",
+        "description": "Persistent cross-session memory with MEMORY.md index",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "context-compression",
+        "description": "Auto-compress context in long sessions",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "verify-changes",
+        "description": "Prove code works by running it, not just inspecting",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "batch-operations",
+        "description": "Multi-file pattern-based modifications",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "simplify-code",
+        "description": "Reduce over-engineered complexity",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "skillify",
+        "description": "Auto-create skills from repetitive workflows",
+        "category": "Orchestration & Memory"
+    },
+    {
+        "name": "code-review-graph",
+        "description": "Token-efficient code review via Tree-sitter AST + MCP",
+        "category": "Orchestration & Memory"
+    },
+    {
+>>>>>>> upstream/main
         "name": "clean-code",
         "description": "Coding standards (Global)",
         "category": "Other"
@@ -178,6 +252,7 @@
         "name": "intelligent-routing",
         "description": "Automatic agent selection and routing",
         "category": "Other"
+<<<<<<< HEAD
     },
     {
         "name": "rust-pro",
@@ -185,3 +260,7 @@
         "category": "Backend & API"
     }
 ]
+=======
+    }
+]
+>>>>>>> upstream/main

@@ -1,12 +1,70 @@
 import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
+<<<<<<< HEAD
+=======
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: "base-uri 'self'; frame-ancestors 'none'; object-src 'none'" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+];
+>>>>>>> upstream/main
 
 const nextConfig: NextConfig = {
   output: "standalone",
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   reactCompiler: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "img.vietqr.io",
+        pathname: "/image/mbbank-0779440918-compact.jpg",
+      },
+    ],
+  },
+  turbopack: {
+    root: process.cwd(),
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
+  },
 };
 
+<<<<<<< HEAD
 const withMDX = createMDX({});
+=======
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [["remark-gfm"]],
+    rehypePlugins: [
+      ["rehype-slug"],
+      [
+        "rehype-pretty-code",
+        {
+          theme: "github-dark-default",
+          keepBackground: false,
+        },
+      ],
+      [
+        "rehype-autolink-headings",
+        {
+          behavior: "wrap",
+          properties: { className: ["heading-anchor"] },
+        },
+      ],
+    ],
+  },
+});
+>>>>>>> upstream/main
 
 export default withMDX(nextConfig);

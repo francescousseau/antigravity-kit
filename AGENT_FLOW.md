@@ -1,6 +1,71 @@
 # 🔄 Agent Flow Architecture
 
+<<<<<<< HEAD
 > **Antigravity Kit** - Comprehensive AI Agent Workflow Documentation
+=======
+> **AG Kit 2026.7.26** — Antigravity-native production workflow documentation
+
+---
+
+## Antigravity runtime boundary
+
+AG Kit defines project behavior in `.agents/`; Google Antigravity is the production runtime that discovers and executes it.
+
+```text
+User request
+    ↓
+Antigravity workspace discovery
+    ├── .agents/rules/       persistent constraints
+    ├── .agents/skills/      progressive domain context
+    ├── .agents/workflows/   slash-command procedures
+    ├── .agents/agent/       specialist role definitions
+    └── .agents/memory/      durable project context
+    ↓
+Routing and orchestration
+    ├── direct specialist selection
+    ├── /coordinate → parallel read/research + synthesis
+    └── /orchestrate → plan → user approval → delegated implementation
+    ↓
+Tool boundary
+    ├── Antigravity permissions and workspace trust
+    └── .agents/hooks.json → PreToolUse safety gate
+    ↓
+Execution, validation, evidence, and result delivery
+    ├── /agents and /tasks are runtime state
+    ├── toolkit validators and project tests are evidence
+    └── memory is updated only for durable accepted information
+```
+
+### Six production integration phases
+
+| Phase | Responsibility | Source of truth |
+| --- | --- | --- |
+| 1. Discovery | Load rules, skills, and workflows | `.agents/rules/`, `.agents/skills/`, `.agents/workflows/` |
+| 2. MCP | Validate workspace servers and explicitly sync reviewed config | `.agents/mcp_config.json` |
+| 3. Hooks | Gate high-confidence destructive command patterns | `.agents/hooks.json` and `.agents/hooks/validate-tool-call.mjs` |
+| 4. Orchestration | Coordinate specialist roles without creating a second scheduler | workflows, agent definitions, Antigravity `/agents` and `/tasks` |
+| 5. Plugin | Package reviewed components for optional local installation | `.agents/hooks/build-plugin.mjs` |
+| 6. Validation | Prove structure, compatibility, security, CLI, and web health | CI, Doctor, regression tests, and `PRODUCTION_CHECKLIST.md` |
+
+### Runtime safety rules
+
+1. Antigravity permission and workspace-trust controls remain enabled.
+2. The AG Kit hook supplements those controls; it is not a sandbox.
+3. Destructive behavior is tested with mocked payloads, never by executing a real destructive command.
+4. MCP writes require explicit `--apply`; unresolved placeholders block the write.
+5. The repository `.agents/` tree remains the source of truth even when a plugin bundle is installed.
+6. Planning, deployment, destructive operations, and security-sensitive work retain human approval gates.
+
+## 🔐 Version Resolution Layer
+
+Before an agent is invoked, AG Kit resolves the component contract recorded in `.agents/manifest.json`, verifies the selected skill version against the agent's SemVer range, and rejects stale registry/lock state during validation. Workflow metadata declares required agents, required skills, and expected artifacts, enabling deterministic orchestration without changing the existing Markdown-first runtime.
+
+```text
+Request → Workflow metadata → Agent version → Skill range → Tool boundary → Verification artifact
+```
+
+The generated dependency graph is available at `.agents/DEPENDENCY_GRAPH.md`.
+>>>>>>> upstream/main
 
 ---
 
@@ -30,6 +95,7 @@
               ▼                         ▼
     ┌───────────────────┐      ┌──────────────────┐
     │ /brainstorm       │      │ Agent Selection  │
+<<<<<<< HEAD
     │ /create           │      │ Based on Domain  │
     │ /debug            │      │                  │
     │ /deploy           │      │ • frontend-*     │
@@ -40,6 +106,17 @@
     │ /status           │      │ • test-*         │
     │ /test             │      │ • security-*     │
     │ /ui-ux-pro-max    │      │ • game-*         │
+=======
+    │ /coordinate       │      │ Based on Domain  │
+    │ /create           │      │                  │
+    │ /debug            │      │ • frontend-*     │
+    │ /deploy           │      │ • backend-*      │
+    │ /enhance          │      │ • mobile-*       │
+    │ /orchestrate      │      │ • database-*     │
+    │ /plan             │      │ • devops-*       │
+    │ /remember         │      │ • test-*         │
+    │ /verify           │      │ • security-*     │
+>>>>>>> upstream/main
     └─────────┬─────────┘      └────────┬─────────┘
               │                         │
               └────────────┬────────────┘
@@ -141,7 +218,11 @@ Before ANY code/design work:
 | Step | Check                        | If Unchecked                             |
 | ---- | ---------------------------- | ---------------------------------------- |
 | 1    | Identify correct agent       | → Analyze request domain                 |
+<<<<<<< HEAD
 | 2    | Read agent's .md file        | → Open `.agent/agents/{agent}.md`        |
+=======
+| 2    | Read agent's .md file        | → Open `.agents/agent/{agent}.md`         |
+>>>>>>> upstream/main
 | 3    | Announce agent               | → `🤖 Applying knowledge of @[agent]...` |
 | 4    | Load skills from frontmatter | → Check `skills:` field                  |
 
@@ -151,6 +232,7 @@ Request Domain → Agent Mapping:
 ┌──────────────────────┬─────────────────────┬──────────────────────────┐
 │ Domain               │ Primary Agent       │ Skills Loaded            │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
+<<<<<<< HEAD
 │ UI/UX Design         │ frontend-specialist │ react-best-practices      │
 │                      │                     │ frontend-design          │
 │                      │                     │ tailwind-patterns        │
@@ -163,13 +245,32 @@ Request Domain → Agent Mapping:
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Database Design      │ database-architect  │ database-design          │
 │                      │                     │ prisma-expert            │
+=======
+│ UI/UX Design         │ frontend-specialist │ nextjs-react-expert      │
+│                      │                     │ frontend-architecture    │
+│                      │                     │ frontend-design          │
+│                      │                     │ tailwind-patterns        │
+|                      │                     │ web-design-guidelines    │
+│                      │                     │ lint-and-validate        │
+├──────────────────────┼─────────────────────┼──────────────────────────┤
+│ API Development      │ backend-specialist  │ api-patterns             │
+│                      │                     │ nodejs-best-practices    │
+│                      │                     │ python-patterns          │
+├──────────────────────┼─────────────────────┼──────────────────────────┤
+│ Database Design      │ database-architect  │ database-design          │
+>>>>>>> upstream/main
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Mobile App           │ mobile-developer    │ mobile-design            │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Game Development     │ game-developer      │ game-development         │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
+<<<<<<< HEAD
 │ DevOps/Deployment    │ devops-engineer     │ docker-expert            │
 │                      │                     │ deployment-procedures    │
+=======
+│ DevOps/Deployment    │ devops-engineer     │ deployment-procedures    │
+│                      │                     │ server-management        │
+>>>>>>> upstream/main
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
 │ Security Audit       │ security-auditor    │ vulnerability-scanner    │
 ├──────────────────────┼─────────────────────┼──────────────────────────┤
@@ -215,7 +316,11 @@ Step 1: Match Request to Skill
                     ↓
 Step 2: Load Skill Metadata
 ┌──────────────────────────────────────────┐
+<<<<<<< HEAD
 │ Read: .agent/skills/api-patterns/        │
+=======
+│ Read: .agents/skills/api-patterns/        │
+>>>>>>> upstream/main
 │       └── SKILL.md (main instructions)   │
 └──────────────────────────────────────────┘
                     ↓
@@ -311,6 +416,7 @@ Slash Command Flow:
     3. Break down: Tasks with estimates
     4. Output: Structured plan with milestones
 
+<<<<<<< HEAD
 /ui-ux-pro-max
     ↓
     1. Load: ui-ux-pro-max skill
@@ -318,6 +424,8 @@ Slash Command Flow:
     3. Access: 21 color palettes
     4. Access: 50 font combinations
     5. Generate: Professional UI with selected style
+=======
+>>>>>>> upstream/main
 ```
 
 ### 5️⃣ **Multi-Agent Orchestration**
@@ -384,7 +492,11 @@ Example: "Build a full-stack e-commerce app"
 
 During Development (Quick Checks):
 ┌──────────────────────────────────────────┐
+<<<<<<< HEAD
 │ python .agent/scripts/checklist.py .     │
+=======
+│ python .agents/scripts/checklist.py .     │
+>>>>>>> upstream/main
 ├──────────────────────────────────────────┤
 │ ✓ Security Scan (vulnerabilities)        │
 │ ✓ Code Quality (ESLint, TypeScript)      │
@@ -397,7 +509,11 @@ During Development (Quick Checks):
 
 Pre-Deployment (Full Verification):
 ┌──────────────────────────────────────────────────────┐
+<<<<<<< HEAD
 │ python .agent/scripts/verify_all.py .                │
+=======
+│ python .agents/scripts/verify_all.py .                │
+>>>>>>> upstream/main
 │        --url http://localhost:3000                   │
 ├──────────────────────────────────────────────────────┤
 │ ✓ All Quick Checks                                   │
@@ -462,11 +578,19 @@ User Request: "Build a Next.js dashboard with authentication"
 
 4. AGENT ASSIGNMENT
    ├─ frontend-specialist
+<<<<<<< HEAD
    │   └─ Skills: react-best-practices, tailwind-patterns, frontend-design
    ├─ backend-specialist
    │   └─ Skills: api-patterns, nodejs-best-practices
    ├─ database-architect
    │   └─ Skills: database-design, prisma-expert
+=======
+   │   └─ Skills: nextjs-react-expert, tailwind-patterns, frontend-design
+   ├─ backend-specialist
+   │   └─ Skills: api-patterns, nodejs-best-practices
+   ├─ database-architect
+   │   └─ Skills: database-design
+>>>>>>> upstream/main
    └─ test-engineer
        └─ Skills: testing-patterns, webapp-testing
 
@@ -528,6 +652,7 @@ User Request: "Build a Next.js dashboard with authentication"
 │                    SYSTEM CAPABILITIES                    │
 ├──────────────────────────────────────────────────────────┤
 │ Total Agents:              20                            │
+<<<<<<< HEAD
 │ Total Skills:              36                            │
 │ Total Workflows:           11                            │
 │ Master Scripts:            2 (checklist, verify_all)     │
@@ -539,6 +664,26 @@ User Request: "Build a Next.js dashboard with authentication"
 │ ├─ Backend: Node.js, NestJS, FastAPI, Express          │
 │ ├─ Mobile: React Native, Flutter                        │
 │ ├─ Database: Prisma, TypeORM, Sequelize                │
+=======
+│ Total Skills:              47                            │
+│ Total Workflows:           13                            │
+│ Master Scripts:            2 (checklist, verify_all)     │
+│ Skill-Level Scripts:       16                            │
+│ Coverage:                  ~95% web/mobile + orchestration│
+│                                                          │
+│ Orchestration & Memory:                                  │
+│ ├─ Coordinator Mode (parallel orchestration)             │
+│ ├─ Persistent Memory System (MEMORY.md)                  │
+│ ├─ Context Compression (auto-compact)                    │
+│ ├─ Conditional Skill Loading (when_to_use)               │
+│ └─ Verification by Execution (/verify)                   │
+│                                                          │
+│ Supported Frameworks:                                    │
+│ ├─ Frontend: React 19, Next.js 16, Vue, Nuxt 4, Astro 6 │
+│ ├─ Backend: Node.js 24, FastAPI, Express 5, Rust        │
+│ ├─ Mobile: React Native, Flutter                        │
+│ ├─ Database: Prisma, Drizzle, PostgreSQL                │
+>>>>>>> upstream/main
 │ ├─ Testing: Jest, Vitest, Playwright, Cypress          │
 │ └─ DevOps: Docker, Vercel, AWS, GitHub Actions         │
 └──────────────────────────────────────────────────────────┘
@@ -591,6 +736,7 @@ User Request: "Build a Next.js dashboard with authentication"
 
 ## 🔗 Quick Reference Links
 
+<<<<<<< HEAD
 - **Architecture**: `.agent/ARCHITECTURE.md`
 - **Agents**: `.agent/agents/`
 - **Skills**: `.agent/skills/`
@@ -601,3 +747,15 @@ User Request: "Build a Next.js dashboard with authentication"
 
 **Last Updated**: 2026-01-26
 **Version**: 2.0.1
+=======
+- **Architecture**: `.agents/ARCHITECTURE.md`
+- **Agents**: `.agents/agent/`
+- **Skills**: `.agents/skills/`
+- **Workflows**: `.agents/workflows/`
+- **Scripts**: `.agents/scripts/`
+
+---
+
+**Last Updated**: 2026-05-31
+**Version**: 2026.5.31
+>>>>>>> upstream/main
